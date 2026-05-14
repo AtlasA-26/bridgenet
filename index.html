@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BridgeNet — EWOR Fellowship Proposal 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0E1A;--ink2:#1C2333;--ink3:#263045;
+  --sky:#1B6BF5;--sky2:#3D85FF;--cyan:#00C8E8;
+  --gold:#E8A020;--sage:#1A9B6C;--rose:#E0304A;
+  --fog:#F4F6FC;--fog2:#E8ECF7;--fog3:#D0D8F0;
+  --muted:#5A6580;--faint:#8A96B0;
+  --border:rgba(90,101,128,.14);
+  --mono:'DM Mono',monospace;
+  --serif:'Instrument Serif',serif;
+  --display:'Syne',sans-serif;
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--ink);color:var(--fog);font-family:var(--display);overflow-x:hidden;line-height:1.7}
+
+/* ── GRID TEXTURE ── */
+body::before{content:'';position:fixed;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(27,107,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(27,107,245,.05) 1px,transparent 1px);
+  background-size:56px 56px;pointer-events:none}
+
+/* ── NAV ── */
+#topnav{position:fixed;top:0;left:0;right:0;z-index:200;height:58px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 48px;
+  background:rgba(10,14,26,.88);border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}
+.nav-logo{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--cyan);letter-spacing:.14em;text-decoration:none}
+.nav-links{display:flex;gap:0;list-style:none;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:30px;overflow:hidden}
+.nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);text-decoration:none;
+  padding:7px 18px;display:block;transition:color .2s,background .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--fog);background:rgba(27,107,245,.18)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-badge{font-family:var(--mono);font-size:10px;color:var(--gold);border:1px solid rgba(232,160,32,.35);padding:4px 12px;border-radius:20px;letter-spacing:.1em}
+.nav-mode{font-family:var(--mono);font-size:11px;padding:6px 16px;border-radius:20px;cursor:pointer;border:1px solid var(--border);
+  background:transparent;color:var(--faint);transition:all .2s;letter-spacing:.06em}
+.nav-mode:hover,.nav-mode.on{background:rgba(27,107,245,.2);border-color:rgba(27,107,245,.5);color:var(--fog)}
+
+/* ── MAIN TABS ── */
+#main-tabs{position:fixed;top:58px;left:0;right:0;z-index:190;
+  display:flex;background:rgba(10,14,26,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.main-tab{flex:1;padding:14px 24px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+  text-align:center;cursor:pointer;border:none;background:transparent;color:var(--faint);
+  transition:color .2s,border-color .2s;border-bottom:2px solid transparent;position:relative}
+.main-tab:hover{color:var(--fog)}
+.main-tab.on{color:var(--sky2);border-bottom-color:var(--sky2)}
+.main-tab .tab-sub{display:block;font-size:10px;opacity:.6;margin-top:1px;letter-spacing:.06em}
+
+/* ── SECTIONS ── */
+.page{display:none}.page.on{display:block}
+section{position:relative;z-index:1;padding:110px 0 80px}
+.container{max-width:1080px;margin:0 auto;padding:0 48px}
+.container-wide{max-width:1300px;margin:0 auto;padding:0 48px}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.eyebrow-line{width:40px;height:1px;background:var(--cyan)}
+.eyebrow-text{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+.section-tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--sky);text-transform:uppercase;margin-bottom:10px}
+h1.hero-h{font-size:clamp(72px,11vw,148px);line-height:.9;letter-spacing:-.01em;font-weight:800;color:var(--fog)}
+h1.hero-h span.cy{color:var(--cyan)}
+.hero-sub{font-size:clamp(22px,3vw,38px);font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:40px}
+h2.sec-h{font-size:clamp(38px,5.5vw,72px);line-height:.95;font-weight:800;margin-bottom:20px}
+h2.sec-h .dim{color:var(--muted)}
+h3.card-h{font-size:17px;font-weight:700;margin-bottom:6px}
+p.body{font-size:15px;font-weight:400;color:rgba(244,246,252,.72);line-height:1.8}
+p.lead{font-size:19px;font-weight:400;color:rgba(244,246,252,.8);line-height:1.75;border-left:2px solid var(--cyan);padding-left:20px}
+
+/* ── BUTTONS ── */
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--sky);color:#fff;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:13px 28px;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  border:none;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn-p:hover{background:var(--sky2)}
+.btn-g{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--fog);
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:12px 28px;
+  border:1px solid var(--border);cursor:pointer;text-decoration:none;transition:all .2s}
+.btn-g:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:0;overflow:hidden}
+.hero-wrap{max-width:1080px;margin:0 auto;padding:80px 48px 0}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:72px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);padding-top:36px;gap:0}
+.hstat{padding-right:28px;border-right:1px solid var(--border)}
+.hstat:last-child{border-right:none;padding-right:0;padding-left:28px}
+.hstat:not(:first-child):not(:last-child){padding-left:28px}
+.hstat:first-child{padding-left:0}
+.sv{font-family:var(--display);font-size:44px;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:4px}
+.sl{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.12em;text-transform:uppercase}
+
+/* ── DATA BAR ── */
+.dbar{height:2px;background:linear-gradient(90deg,transparent,var(--sky),var(--cyan),transparent);opacity:.4;position:relative;z-index:1}
+
+/* ── CARDS ── */
+.card{background:rgba(28,35,51,.6);border:1px solid var(--border);padding:32px;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:var(--sky);opacity:.5}
+.card-red::before{background:var(--rose)}
+.card-gold::before{background:var(--gold)}
+.card-sage::before{background:var(--sage)}
+.card-cyan::before{background:var(--cyan)}
+.cnum{font-family:var(--mono);font-size:10px;color:var(--rose);letter-spacing:.15em;margin-bottom:14px}
+.card p{font-size:14px;color:rgba(244,246,252,.62);line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.cell{background:var(--ink2);padding:28px}
+
+/* ── SECTION LABEL ── */
+.slabel{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.slabel-line{width:28px;height:1px;background:var(--cyan)}
+.slabel-text{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+.slabel-num{font-family:var(--mono);font-size:10px;color:rgba(90,101,128,.4);margin-left:auto}
+
+/* ── TABLE ── */
+.ctable{width:100%;border-collapse:collapse;border:1px solid var(--border)}
+.ctable th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  padding:13px 18px;text-align:left;border-bottom:1px solid var(--border);background:rgba(12,16,28,.8);white-space:nowrap}
+.ctable td{padding:13px 18px;font-size:13px;color:var(--fog);border-bottom:1px solid rgba(90,101,128,.08);vertical-align:middle}
+.ctable tr:last-child td{border-bottom:none}
+.ctable tr.us td{background:rgba(27,107,245,.09)}
+.ctable tr.us td:first-child{color:var(--cyan);font-weight:600}
+.ck{color:#4CAF82;font-size:15px}.cx{color:var(--rose);font-size:15px}.cp{color:var(--gold);font-size:13px}
+
+/* ── METRIC CARDS ── */
+.mcards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:40px 0}
+.mc{background:rgba(28,35,51,.5);border:1px solid var(--border);padding:20px;text-align:center}
+.mc-val{font-family:var(--display);font-size:38px;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:4px}
+.mc-lbl{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+
+/* ── TIMELINE ── */
+.tl{padding-left:0;margin:40px 0}
+.tl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.tl-phase{background:var(--ink2);padding:28px 24px;border-bottom:3px solid transparent}
+.tl-phase.p1{border-bottom-color:var(--sky)}
+.tl-phase.p2{border-bottom-color:var(--sage)}
+.tl-phase.p3{border-bottom-color:var(--gold)}
+.tl-phase.p4{border-bottom-color:var(--cyan)}
+.ph-n{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;margin-bottom:8px}
+.ph-t{font-family:var(--display);font-size:28px;font-weight:800;color:var(--gold);line-height:1;margin-bottom:10px}
+.ph-name{font-size:14px;font-weight:600;margin-bottom:8px}
+.ph-body{font-size:12px;color:var(--faint);line-height:1.7}
+
+/* ── MODULE LIST ── */
+.modlist{border:1px solid var(--border)}
+.moditem{display:flex;gap:20px;padding:22px 26px;border-bottom:1px solid var(--border);transition:background .2s;align-items:flex-start}
+.moditem:last-child{border-bottom:none}
+.moditem:hover{background:rgba(27,107,245,.05)}
+.mod-n{font-family:var(--mono);font-size:11px;color:var(--cyan);flex-shrink:0;margin-top:2px}
+.mod-t{font-size:15px;font-weight:600;margin-bottom:3px}
+.mod-d{font-size:13px;color:var(--faint);line-height:1.6}
+
+/* ── ARCH LAYERS ── */
+.arch{display:flex;flex-direction:column;gap:2px}
+.arch-layer{border:1px solid var(--border);padding:18px 22px;transition:border-color .3s;position:relative;overflow:hidden}
+.arch-layer:hover{border-color:rgba(0,200,232,.35)}
+.arch-layer::after{content:'';position:absolute;top:0;right:0;width:3px;height:100%}
+.al1::after{background:var(--sky)}
+.al2::after{background:#7B6CF5}
+.al3::after{background:var(--sage)}
+.al-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.al1 .al-lbl{color:var(--sky)}.al2 .al-lbl{color:#9B8FF5}.al3 .al-lbl{color:var(--sage)}
+.al-t{font-size:15px;font-weight:600;margin-bottom:4px}
+.al-d{font-size:12px;color:var(--faint);line-height:1.6}
+.ptags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ptag{font-family:var(--mono);font-size:10px;padding:2px 8px;border:1px solid rgba(0,200,232,.3);color:var(--cyan);letter-spacing:.06em}
+
+/* ── BUDGET BARS ── */
+.bbar{display:grid;grid-template-columns:190px 1fr 90px;align-items:center;gap:14px;margin-bottom:10px}
+.bb-l{font-family:var(--mono);font-size:11px;color:var(--faint);text-align:right}
+.bb-t{height:5px;background:rgba(90,101,128,.15);border-radius:0;overflow:hidden}
+.bb-f{height:100%;border-radius:0}
+.bb-v{font-family:var(--mono);font-size:11px;color:var(--fog);text-align:right}
+
+/* ── FOUNDER CREDS ── */
+.creds{display:flex;flex-direction:column;border:1px solid var(--border)}
+.cred{display:grid;grid-template-columns:140px 1fr;padding:16px 20px;border-bottom:1px solid var(--border);gap:14px}
+.cred:last-child{border-bottom:none}
+.cr-y{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+.cr-t{font-size:13px;color:rgba(244,246,252,.75);line-height:1.5}
+
+/* ── WHY EWOR ── */
+.ewors{display:flex;flex-direction:column;border:1px solid var(--border)}
+.ewori{display:flex;gap:18px;padding:22px 24px;border-bottom:1px solid var(--border);align-items:flex-start}
+.ewori:last-child{border-bottom:none}
+.ew-n{font-family:var(--mono);font-size:11px;color:var(--gold);flex-shrink:0;margin-top:2px}
+.ew-t{font-size:14px;font-weight:600;margin-bottom:3px}
+.ew-d{font-size:13px;color:var(--faint);line-height:1.7}
+
+/* ── MILESTONES ── */
+.milestones{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border)}
+.mil{padding:16px 20px;border-bottom:1px solid var(--border)}
+.mil:nth-child(odd){border-right:1px solid var(--border)}
+.mil:nth-last-child(-n+2){border-bottom:none}
+.mil-d{font-family:var(--mono);font-size:10px;color:var(--cyan);margin-bottom:4px}
+.mil-t{font-size:13px;color:rgba(244,246,252,.8)}
+
+/* ── CTA SECTION ── */
+#cta{background:var(--ink2);text-align:center;padding:120px 0;overflow:hidden;position:relative;z-index:1}
+#cta::before{content:'BRIDGENET';position:absolute;font-family:var(--display);font-size:260px;font-weight:800;
+  color:rgba(27,107,245,.05);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.cta-tag{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;margin-bottom:20px}
+.cta-h{font-family:var(--display);font-size:clamp(52px,8vw,96px);font-weight:800;line-height:.95;margin-bottom:28px}
+.cta-body{max-width:540px;margin:0 auto 44px;font-size:17px;font-weight:400;color:rgba(244,246,252,.65);line-height:1.75}
+.cta-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-contact{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:28px;letter-spacing:.06em}
+.cta-contact a{color:var(--cyan);text-decoration:none}
+
+/* ── REFS ── */
+#refs{background:var(--ink);border-top:1px solid var(--border);padding:60px 0 80px;position:relative;z-index:1}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px}
+.refitem{font-family:var(--mono);font-size:10px;color:rgba(90,101,128,.65);line-height:1.6;padding:9px 0;border-bottom:1px solid rgba(90,101,128,.08)}
+.ref-n{color:var(--sky2);margin-right:7px}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);border-top:1px solid var(--border);padding:22px 48px;
+  display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+footer .fl{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+footer .fr{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.06em}
+
+/* ── ANIMATIONS ── */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-20}}
+@keyframes pulse-r{0%{r:22;opacity:.5}100%{r:40;opacity:0}}
+@keyframes bp{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes fail-b{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes fade-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flow-r{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+
+.aflow{stroke-dasharray:8 6;animation:flow 1.2s linear infinite}
+.afail{stroke-dasharray:5 5;animation:fail-b 1.5s ease-in-out infinite}
+.aring{fill:none;animation:pulse-r 2s ease-out infinite}
+.aring2{fill:none;animation:pulse-r 2s ease-out infinite;animation-delay:.7s}
+.abhub{animation:bp 2.5s ease-in-out infinite}
+.fade-up{opacity:0;animation:fade-up .7s ease forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}
+.d4{animation-delay:.55s}.d5{animation-delay:.7s}.d6{animation-delay:.85s}
+.scan-bar{height:2px;overflow:hidden;position:relative;background:transparent}
+.scan-bar::after{content:'';position:absolute;top:0;left:0;width:40%;height:100%;background:var(--cyan);opacity:.5;animation:flow-r 2.5s linear infinite}
+
+/* ── PHASE1 SPECIFIC ── */
+.p1-hero{min-height:100vh;display:flex;align-items:center;padding:0;overflow:hidden;background:var(--ink2)}
+.p1-wrap{max-width:1080px;margin:0 auto;padding:80px 48px 0}
+.p1-tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--sage);
+  border:1px solid rgba(26,155,108,.4);padding:5px 14px;margin-bottom:28px}
+h1.p1-h{font-size:clamp(60px,9vw,128px);line-height:.92;font-weight:800;margin-bottom:16px}
+h1.p1-h .sg{color:var(--sage)}
+.p1-sub{font-size:clamp(18px,2.5vw,28px);font-weight:600;color:var(--muted);margin-bottom:36px}
+.p1-lead{max-width:620px;font-size:17px;font-weight:400;color:rgba(244,246,252,.72);line-height:1.8;
+  border-left:2px solid var(--sage);padding-left:20px;margin-bottom:52px}
+.p1-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);padding-top:36px;gap:0}
+.p1sv{font-family:var(--display);font-size:44px;font-weight:800;color:var(--sage);line-height:1;margin-bottom:4px}
+.p1-step-nav{display:flex;gap:0;border:1px solid var(--border);overflow:hidden;margin-bottom:20px}
+.p1-step-pill{flex:1;padding:10px 6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  text-align:center;cursor:pointer;border-right:1px solid var(--border);background:transparent;
+  color:var(--faint);transition:background .15s,color .15s;line-height:1.3}
+.p1-step-pill:last-child{border-right:none}
+.p1-step-pill.on{background:rgba(26,155,108,.15);color:var(--sage)}
+.p1-step-pill:hover:not(.on){background:rgba(255,255,255,.04)}
+.p1panel{display:none}.p1panel.on{display:block}
+.p1-bnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+  padding-top:12px;border-top:1px solid var(--border)}
+.p1-nb{font-family:var(--mono);font-size:11px;color:var(--faint);cursor:pointer;padding:6px 14px;
+  border:1px solid var(--border);background:transparent;transition:all .2s}
+.p1-nb:hover{border-color:var(--sage);color:var(--sage)}
+.p1-nb:disabled{opacity:.3;cursor:default}
+.p1-sc{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.dc{border:1px solid var(--border);background:rgba(28,35,51,.5);padding:14px 16px}
+.dg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dfull{grid-column:1/-1}
+.dl{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.dv{font-size:22px;font-weight:700;color:var(--fog);line-height:1.1;margin-bottom:3px}
+.ds{font-size:12px;color:rgba(244,246,252,.6);line-height:1.5}
+.ci{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:rgba(244,246,252,.6);line-height:1.5;margin-bottom:5px}
+.ck2{flex-shrink:0;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px;font-size:9px;font-style:normal}
+.cg{background:rgba(26,155,108,.2);color:var(--sage)}
+.cb{background:rgba(27,107,245,.2);color:var(--sky2)}
+.ca{background:rgba(232,160,32,.2);color:var(--gold)}
+.trow2{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)}
+.trow2:last-child{border-bottom:none}
+.tm2{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--sky);min-width:56px;padding-top:1px}
+.tb2{font-size:12px;color:rgba(244,246,252,.6);line-height:1.5}
+.tb2 strong{color:var(--fog);font-weight:600}
+.hbx{background:rgba(26,155,108,.1);border-left:3px solid var(--sage);padding:12px 14px;margin:10px 0;font-size:12px;color:rgba(244,246,252,.85);line-height:1.6}
+.bbr{display:grid;grid-template-columns:110px 1fr 68px;align-items:center;gap:8px;margin-bottom:8px}
+.bbl{font-family:var(--mono);font-size:11px;color:var(--faint);text-align:right}
+.bbt{height:5px;background:rgba(90,101,128,.15);overflow:hidden}
+.bbf{height:100%}
+.bbv{font-family:var(--mono);font-size:11px;color:var(--fog);font-weight:500;text-align:right}
+
+/* ── SVG text helpers (applied via class in SVG) ── */
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  #topnav{padding:0 20px}
+  .nav-links{display:none}
+  .container,.container-wide,.hero-wrap,.p1-wrap{padding:0 20px}
+  .hero-stats,.p1-stats{grid-template-columns:1fr 1fr;gap:16px}
+  .hstat,.p1stat{border-right:none!important;padding-left:0!important;padding-right:0!important}
+  .grid2,.grid3,.grid4,.tl-grid,.mcards{grid-template-columns:1fr}
+  .ctable td:nth-child(n+5),.ctable th:nth-child(n+5){display:none}
+  .bbar{grid-template-columns:120px 1fr 68px}
+  .ref-grid{grid-template-columns:1fr}
+  .milestones{grid-template-columns:1fr}
+  .mil:nth-child(odd){border-right:none}
+  .mil:nth-last-child(-n+2){border-bottom:1px solid var(--border)}
+  .mil:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOP NAV ══ -->
+<nav id="topnav">
+  <a href="#" class="nav-logo" onclick="return false">BRIDGENET //</a>
+  <ul class="nav-links" id="mainnav">
+    <li><a href="#problem" data-page="full">Problem</a></li>
+    <li><a href="#solution" data-page="full">Solution</a></li>
+    <li><a href="#market" data-page="full">Market</a></li>
+    <li><a href="#competition" data-page="full">Competition</a></li>
+    <li><a href="#team" data-page="full">Team &amp; Budget</a></li>
+    <li><a href="#founder" data-page="full">Founder</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-badge">EWOR FELLOWSHIP 2026</span>
+    <button class="nav-mode on" id="modeBtn" onclick="switchMode()">Full Proposal</button>
+  </div>
+</nav>
+
+<!-- ══ MAIN TABS ══ -->
+<div id="main-tabs">
+  <button class="main-tab on" id="tab-full" onclick="switchTab('full')">
+    FULL PROPOSAL
+    <span class="tab-sub">Strategic vision → €1B+</span>
+  </button>
+  <button class="main-tab" id="tab-pilot" onclick="switchTab('pilot')">
+    PHASE 1 — PUBLIC SAFETY PILOT
+    <span class="tab-sub">Start small → prove the concept</span>
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE: FULL PROPOSAL
+═════════════════════════════════════════════ -->
+<div class="page on" id="page-full">
+
+<!-- HERO -->
+<section id="hero" style="padding:0">
+<div class="hero-wrap">
+  <div class="eyebrow fade-up d1">
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-text">EWOR Fellowship — Tactical Communications Co-Founder / COO</span>
+    <div class="eyebrow-line"></div>
+  </div>
+  <h1 class="hero-h fade-up d2">BRIDGE<span class="cy">NET</span></h1>
+  <p class="hero-sub fade-up d3">The AI Layer That Unifies Tactical Networks</p>
+  <p class="lead fade-up d4" style="max-width:620px;margin-bottom:48px">
+    For military commanders, allied forces, and public safety agencies whose fragmented, incompatible radio networks cause life-threatening communication failures — BridgeNet is an AI-native software platform that instantly bridges every protocol into one unified network, so any unit, any agency, and any allied nation can act as one force. Without replacing a single radio.
+  </p>
+  <div class="hero-ctas fade-up d5">
+    <a href="#solution" class="btn-p">View the solution →</a>
+    <a href="#cta" class="btn-g">Contact Karl</a>
+    <button class="btn-g" onclick="switchTab('pilot')">See Phase 1 Pilot →</button>
+  </div>
+  <div class="hero-stats fade-up d6">
+    <div class="hstat"><div class="sv">$26B</div><div class="sl">Market size 2025</div></div>
+    <div class="hstat"><div class="sv">$42B</div><div class="sl">Projected 2032</div></div>
+    <div class="hstat"><div class="sv">32</div><div class="sl">NATO nations to serve</div></div>
+    <div class="hstat"><div class="sv">€1B+</div><div class="sl">Target valuation</div></div>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+<div class="scan-bar"></div>
+
+<!-- PROBLEM -->
+<section id="problem" style="background:var(--ink2)">
+<div class="container">
+  <div class="slabel"><div class="slabel-line"></div><span class="slabel-text">The Problem</span><span class="slabel-num">01 / 06</span></div>
+  <h2 class="sec-h">The $10B <span class="dim">Interoperability Gap</span></h2>
+  <p class="lead" style="max-width:660px;margin-bottom:48px">The tactical communications market is dominated by hardware giants whose proprietary systems cannot communicate with each other. The world's defense networks run on fragmented protocol islands. When different nations, services, or agencies operate together, communication gaps are not an edge case — they are the norm.</p>
+
+  <div class="grid2" style="margin-top:0">
+    <div class="card card-red"><div class="cnum">// 01</div><h3 class="card-h">Legacy lock-in at scale</h3><p>Most defense networks run analog or proprietary digital systems built 15–25 years ago. Integrating new IP-based systems creates dangerous data gaps between units, services, and allied forces. Replacement costs are prohibitive — most nations live with these systems another decade.</p></div>
+    <div class="card card-red"><div class="cnum">// 02</div><h3 class="card-h">Coalition blind spots</h3><p>In NATO multinational operations, different nations' forces cannot share situational awareness in real time. The ESSOR waveform programme — designed to fix this — has been under development since the early 2000s and is still not universally deployed across the alliance.</p></div>
+    <div class="card card-red"><div class="cnum">// 03</div><h3 class="card-h">Public safety fracture</h3><p>89% of law enforcement professionals are concerned their legacy systems would fail during a major tactical event. Police, fire, EMS, and federal agencies operate on incompatible networks invisible to each other during the moments that matter most.</p></div>
+    <div class="card card-red"><div class="cnum">// 04</div><h3 class="card-h">AI intelligence stranded</h3><p>The battlefield generates exponentially more data — drones, sensors, satellites, body cams. But this intelligence is siloed on platforms that cannot synthesise or distribute it. Commanders make decisions with a fraction of the available operational picture.</p></div>
+  </div>
+
+  <!-- Viz: before/after -->
+  <div style="margin-top:48px;border:1px solid var(--border);padding:40px 40px 60px;background:rgba(12,16,28,.5)">
+    <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;text-transform:uppercase;margin-bottom:24px">Live illustration — incompatible network today</p>
+    <svg width="100%" viewBox="0 0 680 350" role="img">
+      <title>Six isolated agencies on incompatible protocols with broken connections</title>
+      <desc>Six nodes representing military, police, fire, EMS, navy, and NATO allies, each isolated with failing broken red connections between them showing the fragmentation problem BridgeNet solves.</desc>
+      <defs><marker id="afail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+      <line x1="178" y1="104" x2="270" y2="168" class="afail" stroke="#E0304A" stroke-width="1.2" fill="none"/>
+      <line x1="148" y1="140" x2="148" y2="220" class="afail" stroke="#E0304A" stroke-width="1.2" fill="none" style="animation-delay:.3s"/>
+      <line x1="320" y1="190" x2="380" y2="220" class="afail" stroke="#E0304A" stroke-width="1.2" fill="none" style="animation-delay:.6s"/>
+      <line x1="178" y1="88" x2="380" y2="66" class="afail" stroke="#E0304A" stroke-width="1.2" fill="none" style="animation-delay:.9s"/>
+      <line x1="185" y1="250" x2="290" y2="250" class="afail" stroke="#E0304A" stroke-width="1.2" fill="none" style="animation-delay:.2s"/>
+      <line x1="430" y1="84" x2="330" y2="174" class="afail" stroke="#E0304A" stroke-width="1.2" fill="none" style="animation-delay:1.1s"/>
+      <!-- X marks -->
+      <g style="animation:fail-b 1.4s ease-in-out infinite"><line x1="224" y1="129" x2="232" y2="137" stroke="#E0304A" stroke-width="2"/><line x1="232" y1="129" x2="224" y2="137" stroke="#E0304A" stroke-width="2"/></g>
+      <g style="animation:fail-b 1.4s ease-in-out infinite;animation-delay:.5s"><line x1="346" y1="201" x2="354" y2="209" stroke="#E0304A" stroke-width="2"/><line x1="354" y1="201" x2="346" y2="209" stroke="#E0304A" stroke-width="2"/></g>
+      <!-- Protocol badges -->
+      <rect x="76" y="148" width="38" height="16" rx="8" fill="#FAEEDA" opacity=".9"/><text x="95" y="158" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="9" fill="#633806">P25</text>
+      <rect x="304" y="120" width="48" height="16" rx="8" fill="#EEEDFE" opacity=".9"/><text x="328" y="130" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="9" fill="#3C3489">MANET</text>
+      <rect x="380" y="208" width="46" height="16" rx="8" fill="#E1F5EE" opacity=".9"/><text x="403" y="218" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="9" fill="#085041">TETRA</text>
+      <rect x="378" y="48" width="56" height="16" rx="8" fill="#FCEBEB" opacity=".9"/><text x="406" y="58" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="9" fill="#A32D2D">SATCOM</text>
+      <!-- Nodes -->
+      <circle cx="148" cy="100" r="34" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1" opacity=".9"/>
+      <text x="148" y="97" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="16">🪖</text>
+      <text x="148" y="114" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#633806">Army</text>
+      <circle cx="308" cy="180" r="34" fill="#E6F1FB" stroke="#378ADD" stroke-width="1" opacity=".9"/>
+      <text x="308" y="177" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="16">⚓</text>
+      <text x="308" y="194" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#0C447C">Navy</text>
+      <circle cx="148" cy="254" r="34" fill="#EEEDFE" stroke="#534AB7" stroke-width="1" opacity=".9"/>
+      <text x="148" y="251" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="16">🚔</text>
+      <text x="148" y="268" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#3C3489">Police</text>
+      <circle cx="440" cy="258" r="34" fill="#FAECE7" stroke="#D85A30" stroke-width="1" opacity=".9"/>
+      <text x="440" y="255" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="16">🚒</text>
+      <text x="440" y="272" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#712B13">Fire</text>
+      <circle cx="472" cy="88" r="34" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1" opacity=".9"/>
+      <text x="472" y="85" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="16">🌍</text>
+      <text x="472" y="102" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#085041">NATO ally</text>
+      <circle cx="308" cy="278" r="30" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1" opacity=".9"/>
+      <text x="308" y="275" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14">🚑</text>
+      <text x="308" y="291" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#791F1F">EMS</text>
+      <text x="340" y="340" text-anchor="middle" font-family="'DM Mono',monospace" font-size="11" fill="#E0304A" font-weight="700">6 agencies · 4 protocols · 0 connections</text>
+    </svg>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+
+<!-- SOLUTION -->
+<section id="solution">
+<div class="container">
+  <div class="slabel"><div class="slabel-line"></div><span class="slabel-text">The Solution</span><span class="slabel-num">02 / 06</span></div>
+  <h2 class="sec-h">BridgeNet <span class="dim">Protocol OS</span></h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:48px" class="solution-grid">
+    <div>
+      <p class="body" style="margin-bottom:18px">BridgeNet is a software-defined, AI-native interoperability platform that runs at the tactical edge. It translates in real time between incompatible radio protocols and fuses the resulting data streams into a unified operational picture — without requiring any hardware replacement.</p>
+      <p class="body" style="margin-bottom:40px;font-size:17px;color:var(--cyan);font-family:var(--serif);font-style:italic">"We do not build radios. We make every radio talk to every other radio."</p>
+      <div class="modlist">
+        <div class="moditem"><div class="mod-n">01</div><div><div class="mod-t">Protocol Bridge</div><div class="mod-d">Real-time, bidirectional translation between P25, MANET, TETRA, SATCOM, LTE/5G, and proprietary military waveforms. Sub-200ms latency. Runs via lightweight software agent or ruggedised BridgeNode device.</div></div></div>
+        <div class="moditem"><div class="mod-n">02</div><div><div class="mod-t">AI Fusion Engine</div><div class="mod-d">Edge-native AI that aggregates voice, data, location, imagery, and sensor feeds into a single common operational picture. Fully air-gapped capable — zero cloud dependency. Syncs when connectivity restores.</div></div></div>
+        <div class="moditem"><div class="mod-n">03</div><div><div class="mod-t">Commander Dashboard</div><div class="mod-d">Mission-aware command interface with natural language queries, AI-generated sitreps, one-tap escalation routing, and ATAK integration. Web, tablet, and ruggedised device builds.</div></div></div>
+        <div class="moditem"><div class="mod-n">04</div><div><div class="mod-t">Developer SDK</div><div class="mod-d">Open APIs enabling defense primes and system integrators to build on BridgeNet's mesh. Every integration expands the network's value for all participants — the platform flywheel.</div></div></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px">Architecture stack</p>
+      <div class="arch">
+        <div class="arch-layer al1">
+          <div class="al-lbl">Layer 03 — Presentation</div>
+          <div class="al-t">Commander Dashboard</div>
+          <div class="al-d">Unified situational map · AI sitreps · Natural language queries · ATAK integration</div>
+        </div>
+        <div style="display:flex;justify-content:center;padding:5px 0"><svg width="16" height="16" viewBox="0 0 16 16"><line x1="8" y1="0" x2="8" y2="16" stroke="rgba(90,101,128,.4)" stroke-width="1" stroke-dasharray="3 3"/></svg></div>
+        <div class="arch-layer al2">
+          <div class="al-lbl">Layer 02 — Intelligence</div>
+          <div class="al-t">AI Fusion Engine</div>
+          <div class="al-d">Voice + data + location + imagery → single event stream · Runs fully offline on edge hardware</div>
+        </div>
+        <div style="display:flex;justify-content:center;padding:5px 0"><svg width="16" height="16" viewBox="0 0 16 16"><line x1="8" y1="0" x2="8" y2="16" stroke="rgba(90,101,128,.4)" stroke-width="1" stroke-dasharray="3 3"/></svg></div>
+        <div class="arch-layer al3">
+          <div class="al-lbl">Layer 01 — Protocol Translation</div>
+          <div class="al-t">Protocol Bridge</div>
+          <div class="al-d">Real-time, bidirectional translation. Hardware-agnostic. JITC-compliance path from v1.0.</div>
+          <div class="ptags"><span class="ptag">P25</span><span class="ptag">TETRA</span><span class="ptag">MANET</span><span class="ptag">SATCOM</span><span class="ptag">LTE</span><span class="ptag">ESSOR</span></div>
+        </div>
+        <div style="margin-top:20px;padding:14px 18px;border:1px solid rgba(26,155,108,.3);background:rgba(26,155,108,.05)">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--sage);letter-spacing:.12em;margin-bottom:6px">KEY DIFFERENTIATOR</div>
+          <div style="font-size:13px;color:rgba(244,246,252,.8);line-height:1.6">All AI inference runs on-device. No cloud. No connectivity required. Operates in GPS-denied, jammed, and electronically contested environments.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- After viz -->
+  <div style="margin-top:56px;border:1px solid var(--border);padding:40px;background:rgba(12,16,28,.5)">
+    <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;text-transform:uppercase;margin-bottom:24px">Unified with BridgeNet — same 6 agencies, one network</p>
+    <svg width="100%" viewBox="0 0 680 350" role="img">
+      <title>Six agencies all connected through a central BridgeNet hub with live data flowing</title>
+      <desc>The same six nodes from the problem diagram now all connected via animated flowing lines to a central BridgeNet hub that translates between them in real time.</desc>
+      <circle cx="340" cy="158" r="22" class="aring" stroke="#1B6BF5" stroke-width=".8"/>
+      <circle cx="340" cy="158" r="22" class="aring2" stroke="#1B6BF5" stroke-width=".5"/>
+      <line x1="182" y1="100" x2="296" y2="148" class="aflow" stroke="#EF9F27" stroke-width="1.3" fill="none"/>
+      <line x1="218" y1="170" x2="296" y2="160" class="aflow" stroke="#378ADD" stroke-width="1.3" fill="none" style="animation-delay:.3s"/>
+      <line x1="178" y1="226" x2="298" y2="170" class="aflow" stroke="#534AB7" stroke-width="1.3" fill="none" style="animation-delay:.6s"/>
+      <line x1="464" y1="228" x2="382" y2="172" class="aflow" stroke="#D85A30" stroke-width="1.3" fill="none" style="animation-delay:.9s"/>
+      <line x1="458" y1="88" x2="375" y2="146" class="aflow" stroke="#0F6E56" stroke-width="1.3" fill="none" style="animation-delay:.5s"/>
+      <line x1="340" y1="270" x2="340" y2="180" class="aflow" stroke="#A32D2D" stroke-width="1.3" fill="none" style="animation-delay:1.1s"/>
+      <!-- packets -->
+      <circle r="5" fill="#EF9F27"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#apath1"/></animateMotion></circle><path id="apath1" d="M182,100 L296,148" fill="none" stroke="none"/>
+      <circle r="5" fill="#534AB7"><animateMotion dur="2s" repeatCount="indefinite" begin=".6s"><mpath href="#apath3"/></animateMotion></circle><path id="apath3" d="M178,226 L298,170" fill="none" stroke="none"/>
+      <circle r="5" fill="#D85A30"><animateMotion dur="2s" repeatCount="indefinite" begin=".9s"><mpath href="#apath4"/></animateMotion></circle><path id="apath4" d="M464,228 L382,172" fill="none" stroke="none"/>
+      <circle r="5" fill="#0F6E56"><animateMotion dur="2s" repeatCount="indefinite" begin=".5s"><mpath href="#apath5"/></animateMotion></circle><path id="apath5" d="M458,88 L375,146" fill="none" stroke="none"/>
+      <!-- BridgeNet hub -->
+      <g class="abhub">
+        <circle cx="340" cy="158" r="44" fill="#0C1829" stroke="#1B6BF5" stroke-width="1.5"/>
+        <circle cx="340" cy="158" r="36" fill="#132040" stroke="#1B6BF5" stroke-width=".8"/>
+        <text x="340" y="152" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14" font-weight="700" fill="#3D85FF">Bridge</text>
+        <text x="340" y="167" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14" font-weight="700" fill="#3D85FF">Net</text>
+      </g>
+      <!-- Protocol resolved badges -->
+      <rect x="72" y="128" width="44" height="16" rx="8" fill="#EAF3DE" opacity=".9"/><text x="94" y="138" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="9" fill="#3B6D11">P25 ✓</text>
+      <rect x="65" y="158" width="56" height="16" rx="8" fill="#EAF3DE" opacity=".9"/><text x="93" y="168" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="9" fill="#3B6D11">MANET ✓</text>
+      <rect x="458" y="168" width="54" height="16" rx="8" fill="#EAF3DE" opacity=".9"/><text x="485" y="175" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="9" fill="#3B6D11">TETRA ✓</text>
+      <!-- nodes -->
+      <circle cx="148" cy="88" r="32" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1"/>
+      <text x="148" y="85" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14">🪖</text><text x="148" y="100" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="#633806">Army</text>
+      <circle cx="185" cy="170" r="32" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+      <text x="185" y="167" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14">⚓</text><text x="185" y="182" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="#0C447C">Navy</text>
+      <circle cx="145" cy="240" r="32" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+      <text x="145" y="237" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14">🚔</text><text x="145" y="252" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="#3C3489">Police</text>
+      <circle cx="498" cy="240" r="32" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+      <text x="498" y="237" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14">🚒</text><text x="498" y="252" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="#712B13">Fire</text>
+      <circle cx="492" cy="78" r="32" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+      <text x="492" y="75" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14">🌍</text><text x="492" y="90" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="#085041">NATO ally</text>
+      <circle cx="340" cy="282" r="28" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1"/>
+      <text x="340" y="279" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="13">🚑</text><text x="340" y="292" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="#791F1F">EMS</text>
+      <text x="340" y="340" text-anchor="middle" font-family="'DM Mono',monospace" font-size="11" fill="#1A9B6C" font-weight="700">6 agencies · 4 protocols · 1 unified network · no hardware replaced</text>
+    </svg>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+
+<!-- MARKET -->
+<section id="market" style="background:var(--ink3)">
+<div class="container">
+  <div class="slabel"><div class="slabel-line"></div><span class="slabel-text">Market Opportunity</span><span class="slabel-num">03 / 06</span></div>
+  <h2 class="sec-h">$42B <span class="dim">By 2032</span></h2>
+  <div class="mcards">
+    <div class="mc"><div class="mc-val">$26B</div><div class="mc-lbl">Market 2025</div></div>
+    <div class="mc"><div class="mc-val">$42B</div><div class="mc-lbl">Projected 2032</div></div>
+    <div class="mc"><div class="mc-val">7%</div><div class="mc-lbl">Annual CAGR</div></div>
+    <div class="mc"><div class="mc-val">$8.7B</div><div class="mc-lbl">EU DSR VC 2025</div></div>
+  </div>
+  <div class="grid3">
+    <div class="cell"><div style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.12em;margin-bottom:12px">PRIMARY MARKET</div><div style="font-family:var(--display);font-size:48px;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:8px">32</div><h3 class="card-h">NATO Member Nations</h3><p>Each nation operates its own tactical comms infrastructure with the same interoperability mandate. Sweden's 2024 NATO accession creates a direct FMV procurement pathway from day one. Average military deployment ACV: €1.2M.</p></div>
+    <div class="cell"><div style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.12em;margin-bottom:12px">BEACHHEAD MARKET</div><div style="font-family:var(--display);font-size:48px;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:8px">22k+</div><h3 class="card-h">Public Safety Agencies</h3><p>Police, fire, EMS — same interoperability problem, 6–18 month sales cycles vs. 2–5 years for defense. Europe alone has thousands of agencies on incompatible P25, TETRA, and proprietary networks. Average ACV: €120k.</p></div>
+    <div class="cell"><div style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.12em;margin-bottom:12px">ECOSYSTEM TAILWIND</div><div style="font-family:var(--display);font-size:48px;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:8px">55%</div><h3 class="card-h">EU DSR VC Growth 2025</h3><p>Record year for European defense, security &amp; resilience venture capital — 55% year-on-year growth. AI-underpinned companies took 44% of all DSR funding. The capital environment has never been better.</p></div>
+  </div>
+  <div style="margin-top:40px">
+    <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px">Go-to-market sequence</p>
+    <div class="tl-grid">
+      <div class="tl-phase p1"><div class="ph-n">// Phase 01</div><div class="ph-t">0–12 mo</div><div class="ph-name">Public Safety Beachhead</div><div class="ph-body">3 signed pilot contracts with European police / EMS agencies. Stockholm, Amsterdam, Copenhagen. Target: €240–450k ARR. TETRA/P25 certification initiated.</div></div>
+      <div class="tl-phase p2"><div class="ph-n">// Phase 02</div><div class="ph-t">12–24 mo</div><div class="ph-name">NATO Small-Nation Entry</div><div class="ph-body">FMV pilot via Sweden's NATO accession. DIANA programme entry. Tier-2 prime partnership (Saab / HENSOLDT). First military deployment MOU. Target: €500k–2M contract.</div></div>
+      <div class="tl-phase p3"><div class="ph-n">// Phase 03</div><div class="ph-t">24–48 mo</div><div class="ph-name">NATO Scale</div><div class="ph-body">JITC certification complete. Framework agreements across NATO nations. UK TacCIS programme entry. Enterprise pricing: €500k–5M per deployment.</div></div>
+      <div class="tl-phase p4"><div class="ph-n">// Phase 04</div><div class="ph-t">48+ mo</div><div class="ph-name">Platform Dominance</div><div class="ph-body">BridgeNet becomes the de facto NATO interoperability standard. SDK marketplace. SaaS model across 50+ militaries and thousands of public safety agencies.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+
+<!-- COMPETITION -->
+<section id="competition" style="background:var(--ink2)">
+<div class="container">
+  <div class="slabel"><div class="slabel-line"></div><span class="slabel-text">Competitive Position</span><span class="slabel-num">04 / 06</span></div>
+  <h2 class="sec-h">Unclaimed <span class="dim">White Space</span></h2>
+  <p class="lead" style="max-width:600px;margin-bottom:40px">No single player combines hardware-agnosticism, edge-native AI, European-sovereign positioning, and a public safety go-to-market. That combination is BridgeNet's structural moat.</p>
+  <div style="overflow-x:auto;margin-top:0">
+    <table class="ctable">
+      <thead><tr>
+        <th>Player</th><th>HW-agnostic</th><th>AI-native edge</th><th>EU sovereign</th><th>PS GTM</th><th>Protocol AI fusion</th><th>Assessment</th>
+      </tr></thead>
+      <tbody>
+        <tr class="us"><td>BridgeNet (us)</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--cyan)">Full stack</td></tr>
+        <tr><td>Instant Connect (US)</td><td><span class="ck">✓</span></td><td><span class="cx">✗</span></td><td><span class="cx">✗</span></td><td><span class="cp">~</span></td><td><span class="cx">✗</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--faint)">Voice-only, US</td></tr>
+        <tr><td>Anduril + Palantir</td><td><span class="cp">~</span></td><td><span class="ck">✓</span></td><td><span class="cx">✗</span></td><td><span class="cx">✗</span></td><td><span class="cp">~</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--faint)">"Very high risk"</td></tr>
+        <tr><td>L3Harris / Thales</td><td><span class="cx">✗</span></td><td><span class="cp">~</span></td><td><span class="cp">~</span></td><td><span class="cx">✗</span></td><td><span class="cx">✗</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--faint)">Hardware-locked</td></tr>
+        <tr><td>Rohde &amp; Schwarz</td><td><span class="cp">~</span></td><td><span class="cx">✗</span></td><td><span class="ck">✓</span></td><td><span class="cx">✗</span></td><td><span class="cx">✗</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--faint)">Potential partner</td></tr>
+        <tr><td>Arondite / Comand AI</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td><span class="cx">✗</span></td><td><span class="cx">✗</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--faint)">Adjacent, EU</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+
+<!-- TEAM & BUDGET -->
+<section id="team">
+<div class="container">
+  <div class="slabel"><div class="slabel-line"></div><span class="slabel-text">Team &amp; Budget</span><span class="slabel-num">05 / 06</span></div>
+  <h2 class="sec-h">Three Seats. <span class="dim">€330k. 9 Months.</span></h2>
+  <div class="grid3" style="margin-top:40px">
+    <div class="card card-cyan" style="background:rgba(27,107,245,.06)"><div style="font-family:var(--mono);font-size:10px;color:var(--cyan);border:1px solid rgba(0,200,232,.3);padding:2px 9px;display:inline-block;margin-bottom:16px;letter-spacing:.1em">SEAT 01 — YOU</div><h3 class="card-h">CEO / Co-founder</h3><p style="font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:12px">Vision · Sales · Strategy</p><p>Owns pilot conversations with public safety agencies. Primary investor interface. Defines what the prototype must prove to win the first paid pilot.</p><p style="font-family:var(--mono);font-size:11px;color:var(--gold);margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">€4,800/month · EWOR-funded</p></div>
+    <div class="card"><div style="font-family:var(--mono);font-size:10px;color:#9B8FF5;border:1px solid rgba(155,143,245,.3);padding:2px 9px;display:inline-block;margin-bottom:16px;letter-spacing:.1em">SEAT 02 — HIRE 1 · MONTH 1</div><h3 class="card-h">Protocol / Embedded Engineer</h3><p style="font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:12px">The most critical technical hire</p><p>P25 / TETRA · GNU Radio / SDR · C/C++ embedded · MANET networking · Linux kernel · RF / signal processing. Source from Ericsson, Saab, FMV, Bittium alumni.</p><p style="font-family:var(--mono);font-size:11px;color:var(--gold);margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">SEK 65–85k/mo · ~€5,800–7,600</p></div>
+    <div class="card"><div style="font-family:var(--mono);font-size:10px;color:var(--gold);border:1px solid rgba(232,160,32,.3);padding:2px 9px;display:inline-block;margin-bottom:16px;letter-spacing:.1em">SEAT 03 — HIRE 2 · MONTH 3</div><h3 class="card-h">Full-Stack / Edge AI Engineer</h3><p style="font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:12px">Fusion Engine + Commander UI</p><p>Python / FastAPI · React / TypeScript · Edge ML (ONNX) · Docker / K3s ARM · WebSockets · Mapbox / geo UI · ATAK plugin dev. Source from Spotify, Klarna, Sinch alumni.</p><p style="font-family:var(--mono);font-size:11px;color:var(--gold);margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">SEK 60–78k/mo · ~€5,300–6,900</p></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px" class="budget-grid">
+    <div>
+      <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px">Budget allocation — 9 months</p>
+      <div class="bbar"><div class="bb-l">Founder salary</div><div class="bb-t"><div class="bb-f" style="width:13%;background:var(--sky)"></div></div><div class="bb-v">€43,200</div></div>
+      <div class="bbar"><div class="bb-l">Protocol engineer</div><div class="bb-t"><div class="bb-f" style="width:18%;background:#9B8FF5"></div></div><div class="bb-v">€58,500</div></div>
+      <div class="bbar"><div class="bb-l">Full-stack engineer</div><div class="bb-t"><div class="bb-f" style="width:12%;background:var(--gold)"></div></div><div class="bb-v">€40,600</div></div>
+      <div class="bbar"><div class="bb-l">Employer social costs</div><div class="bb-t"><div class="bb-f" style="width:13%;background:var(--faint)"></div></div><div class="bb-v">€44,500</div></div>
+      <div class="bbar"><div class="bb-l">SDR &amp; radio hardware</div><div class="bb-t"><div class="bb-f" style="width:3%;background:var(--sky2)"></div></div><div class="bb-v">€8,500</div></div>
+      <div class="bbar"><div class="bb-l">Edge compute hardware</div><div class="bb-t"><div class="bb-f" style="width:2%;background:var(--sky2)"></div></div><div class="bb-v">€5,800</div></div>
+      <div class="bbar"><div class="bb-l">Security advisor</div><div class="bb-t"><div class="bb-f" style="width:3%;background:var(--faint)"></div></div><div class="bb-v">€10,800</div></div>
+      <div class="bbar"><div class="bb-l">Office + co-working</div><div class="bb-t"><div class="bb-f" style="width:3%;background:var(--faint)"></div></div><div class="bb-v">€10,800</div></div>
+      <div class="bbar"><div class="bb-l">Legal + cloud + travel</div><div class="bb-t"><div class="bb-f" style="width:3%;background:var(--faint)"></div></div><div class="bb-v">€10,250</div></div>
+      <div class="bbar"><div class="bb-l">Contingency (10%)</div><div class="bb-t"><div class="bb-f" style="width:7%;background:var(--rose)"></div></div><div class="bb-v">€24,000</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:20px">
+        <div style="background:rgba(0,200,232,.06);padding:18px"><div style="font-family:var(--mono);font-size:9px;color:var(--cyan);letter-spacing:.1em;margin-bottom:4px">9-MO TOTAL</div><div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--cyan)">€257k</div></div>
+        <div style="background:var(--ink2);padding:18px"><div style="font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.1em;margin-bottom:4px">EWOR MAX</div><div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--fog)">€500k</div></div>
+        <div style="background:rgba(26,155,108,.06);padding:18px"><div style="font-family:var(--mono);font-size:9px;color:var(--sage);letter-spacing:.1em;margin-bottom:4px">BUFFER</div><div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--sage)">€170k</div></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px">Prototype roadmap — 9 months</p>
+      <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--border)">
+        <div style="padding:20px 22px;border-bottom:1px solid var(--border);border-left:3px solid var(--sky2)"><div style="font-family:var(--mono);font-size:10px;color:var(--sky2);letter-spacing:.1em;margin-bottom:6px">MONTHS 1–3 · FOUNDATION</div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Protocol proof-of-concept</div><p style="font-size:12px;color:var(--faint);line-height:1.6">Hire engineers. P25 → IP gateway working. MANET simulator (Pi nodes). 10+ customer discovery calls. Gate: P25 voice bridged to SIP live.</p></div>
+        <div style="padding:20px 22px;border-bottom:1px solid var(--border);border-left:3px solid var(--sage)"><div style="font-family:var(--mono);font-size:10px;color:var(--sage);letter-spacing:.1em;margin-bottom:6px">MONTHS 4–6 · ALPHA</div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Multi-protocol bridge + Fusion Engine</div><p style="font-size:12px;color:var(--faint);line-height:1.6">TETRA ↔ P25 bidirectional. LTE layer. Fusion Engine v0.1. Commander Dashboard v0.1. External demo. Gate: 3-radio bridged live demo video.</p></div>
+        <div style="padding:20px 22px;border-left:3px solid var(--gold)"><div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.1em;margin-bottom:6px">MONTHS 7–9 · HARDENED</div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Hardened prototype + first pilot</div><p style="font-size:12px;color:var(--faint);line-height:1.6">Security sprint. AI sitreps. TETRA cert submitted. DIANA applied. Gate: Signed pilot LOI. Series A deck ready.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+
+<!-- FOUNDER -->
+<section id="founder" style="background:var(--ink2)">
+<div class="container">
+  <div class="slabel"><div class="slabel-line"></div><span class="slabel-text">The Founder</span><span class="slabel-num">06 / 06</span></div>
+  <h2 class="sec-h">Karl <span class="dim">Kaddu </span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px" class="founder-grid">
+    <div>
+      <p class="lead" style="font-size:20px;margin-bottom:28px">"I am building BridgeNet regardless. EWOR would let me build it faster, smarter, and with the right people around me from day one."</p>
+      <p class="body" style="margin-bottom:16px">Content strategist and communications professional with 12+ years of experience turning complex technical systems into institutional trust, policy adoption, and commercial outcomes. Currently based in Gothenburg, relocating to Stockholm.</p>
+      <p class="body" style="margin-bottom:32px">My career has been defined by the ability to translate expert-level knowledge into language that drives decisions and builds institutional trust — precisely the skill that converts a police comms officer into a paid pilot customer in a trust-gated defense market.</p>
+      <div class="creds">
+        <div class="cred"><div class="cr-y">Feb 2026 – now</div><div class="cr-t"><strong>Founder, Atlas Agentic</strong> — AI-assisted content workflow startup for science and biotech clients. Live company, active clients.</div></div>
+        <div class="cred"><div class="cr-y">Jan 2022 – now</div><div class="cr-t"><strong>Communications Manager, University of Gothenburg</strong> — Multi-stakeholder strategic comms, analytics-driven content, regulatory compliance.</div></div>
+        <div class="cred"><div class="cr-y">2015 – 2021</div><div class="cr-t"><strong>Communications Officer, UNCST Uganda</strong> — Led "Trust Our Scientists" COVID-19 campaign. Government-level institutional trust-building under pressure.</div></div>
+        <div class="cred"><div class="cr-y">Education</div><div class="cr-t"><strong>MSc Mass Communication</strong>, Kampala International University · <strong>BA Mass Communication</strong>, St. Lawrence University</div></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px">Why EWOR specifically</p>
+      <div class="ewors">
+        <div class="ewori"><div class="ew-n">01</div><div><div class="ew-t">Founders who've solved this before</div><div class="ew-d">Paul Müller (Adjust) and Petter Made (SumUp) built companies in trust-gated, regulated, relationship-driven markets — ad-tech and financial services. BridgeNet's structural challenge is identical. I want to build alongside founders who've navigated that exact problem.</div></div></div>
+        <div class="ewori"><div class="ew-n">02</div><div><div class="ew-t">The network is the shortcut</div><div class="ew-d">Access to defense ministries is gated by relationships that take years to build organically. EWOR's 50,000+ professional network and unicorn founder introductions compress that timeline from years to months.</div></div></div>
+        <div class="ewori"><div class="ew-n">03</div><div><div class="ew-t">Funding precisely sized for this stage</div><div class="ew-d">The up to €500k cap covers the 9-month prototype roadmap (€257k) with €170k buffer. No fundraising distraction during the critical product-market-fit window.</div></div></div>
+        <div class="ewori"><div class="ew-n">04</div><div><div class="ew-t">Non-linear by design</div><div class="ew-d">Defense tech doesn't follow a standard SaaS playbook. EWOR's explicitly non-standardised, tailored approach is the only model that makes sense for this market.</div></div></div>
+      </div>
+      <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.15em;text-transform:uppercase;margin-top:28px;margin-bottom:14px">12-month fellowship milestones</p>
+      <div class="milestones">
+        <div class="mil"><div class="mil-d">Q3 2026</div><div class="mil-t">Protocol Bridge MVP live across P25/MANET/LTE</div></div>
+        <div class="mil"><div class="mil-d">Q3 2026</div><div class="mil-t">TETRA certification application submitted</div></div>
+        <div class="mil"><div class="mil-d">Q4 2026</div><div class="mil-t">First signed public safety contract (€80k+ ACV)</div></div>
+        <div class="mil"><div class="mil-d">Q4 2026</div><div class="mil-t">Series A pitch deck + investor pipeline ready</div></div>
+        <div class="mil"><div class="mil-d">Q1 2027</div><div class="mil-t">DIANA programme entry confirmed</div></div>
+        <div class="mil"><div class="mil-d">Q1 2027</div><div class="mil-t">FMV / NATO MOD MOU signed</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+
+<!-- CTA -->
+<section id="cta">
+  <div style="position:relative;z-index:1">
+    <p class="cta-tag">Ready to build</p>
+    <h2 class="cta-h">Let's build<br>a billion.</h2>
+    <p class="cta-body">The tactical communications interoperability layer doesn't have a dominant European player yet. The window is open. BridgeNet is the company that closes it.</p>
+    <div class="cta-ctas">
+      <a href="mailto:kaddukarl@gmail.com" class="btn-p">Apply alongside Karl →</a>
+      <button class="btn-g" onclick="switchTab('pilot')">View Phase 1 Pilot →</button>
+    </div>
+    <p class="cta-contact">Karl Kaddu &nbsp;·&nbsp; <a href="mailto:kaddukarl@gmail.com">kaddukarl@gmail.com</a> &nbsp;·&nbsp; +46 737 333 508 &nbsp;·&nbsp; <a href="https://www.theatlasagentic.com" target="_blank">theatlasagentic.com</a></p>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="refs">
+<div class="container">
+  <p style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.18em;text-transform:uppercase">Sources &amp; References</p>
+  <div class="ref-grid">
+    <div class="refitem"><span class="ref-n">[1]</span>Fortune Business Insights. Tactical Communication Market Size, Share | Growth [2025-2032]. fortunebusinessinsights.com</div>
+    <div class="refitem"><span class="ref-n">[2]</span>Verified Market Research. Tactical Communication Market Size, Share, Trends &amp; Forecast. verifiedmarketresearch.com</div>
+    <div class="refitem"><span class="ref-n">[3]</span>SIPRI. World Military Spending Reaches New Record High in 2025. sipri.org</div>
+    <div class="refitem"><span class="ref-n">[4]</span>Future Market Insights. Tactical Communications Market (2025–2035). futuremarketinsights.com</div>
+    <div class="refitem"><span class="ref-n">[5]</span>The Insight Partners. Tactical Communication Market Size &amp; Growth Forecast to 2031. theinsightpartners.com</div>
+    <div class="refitem"><span class="ref-n">[6]</span>Research and Markets. Tactical Communication Market Report 2025. researchandmarkets.com</div>
+    <div class="refitem"><span class="ref-n">[7]</span>GoHub Ventures. European Defense Tech: Market Map and VC Predictions 2026. gohub.vc</div>
+    <div class="refitem"><span class="ref-n">[8]</span>NATO Allied Command Transformation. DIANA and NATO Innovation Fund. act.nato.int</div>
+    <div class="refitem"><span class="ref-n">[9]</span>Mark43. New 2025 US Public Safety Trends Report. mark43.com</div>
+    <div class="refitem"><span class="ref-n">[10]</span>Dealroom / NATO Innovation Fund. European DSR Startups Raise Record $8.7B in 2025. nif.fund</div>
+    <div class="refitem"><span class="ref-n">[11]</span>Instant Connect. Military and Tactical Communications Systems. instantconnectnow.com</div>
+    <div class="refitem"><span class="ref-n">[12]</span>DefenseScoop. Palantir, Anduril Form New Alliance for Defense Customers. defensescoop.com (Dec 2024)</div>
+    <div class="refitem"><span class="ref-n">[13]</span>DefenseScoop. Anduril's Menace tech now preferred hardware for Palantir's Edge. defensescoop.com (May 2025)</div>
+    <div class="refitem"><span class="ref-n">[14]</span>Mordor Intelligence. UK TacCIS programme — GBP 550M contract. mordorintelligence.com (Sep 2025)</div>
+    <div class="refitem"><span class="ref-n">[15]</span>FedTech. Acquisition Reform: Accelerating Government Access to Innovation. fedtech.io (2025)</div>
+    <div class="refitem"><span class="ref-n">[16]</span>EU-Startups. 10 European Defence Tech Startups to Watch in 2025. eu-startups.com</div>
+    <div class="refitem"><span class="ref-n">[17]</span>CEPA. Unleashing Defense Innovation. cepa.org (2026)</div>
+    <div class="refitem"><span class="ref-n">[18]</span>Rohde &amp; Schwarz. Tactical Communications — Interoperability and ESSOR. rohde-schwarz.com</div>
+  </div>
+</div>
+</section>
+
+</div><!-- /page-full -->
+
+
+<!-- ════════════════════════════════════════════
+     PAGE: PHASE 1 PILOT
+═════════════════════════════════════════════ -->
+<div class="page" id="page-pilot">
+
+<!-- PILOT HERO -->
+<section class="p1-hero">
+<div class="p1-wrap">
+  <div class="p1-tag">PHASE 1 — PUBLIC SAFETY PILOT</div>
+  <h1 class="p1-h">START <span class="sg">SMALL.</span><br>PROVE <span class="sg">BIG.</span></h1>
+  <p class="p1-sub">One city. Two agencies. One bridge. €18k. 90 days.</p>
+  <p class="p1-lead">The grand vision is a €3B NATO-wide platform. The first step is connecting a police P25 radio to a fire service TETRA radio in a single city — proving that BridgeNet works in the real world before asking anyone to fund the world.</p>
+  <div class="hero-ctas">
+    <button class="btn-p" onclick="document.getElementById('p1-steps').scrollIntoView({behavior:'smooth'})">Explore the pilot →</button>
+    <button class="btn-g" onclick="switchTab('full')">← Full Proposal</button>
+  </div>
+  <div class="p1-stats">
+    <div class="hstat"><div class="p1sv">€18k</div><div class="sl">Per-pilot cost</div></div>
+    <div class="hstat"><div class="p1sv">90</div><div class="sl">Day free trial</div></div>
+    <div class="hstat"><div class="p1sv">€100k</div><div class="sl">Target ACV</div></div>
+    <div class="hstat"><div class="p1sv">3</div><div class="sl">Pilots by month 12</div></div>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+<div class="scan-bar"></div>
+
+<!-- PILOT STEP EXPLORER -->
+<section id="p1-steps" style="background:var(--ink2)">
+<div class="container">
+  <div class="slabel"><div class="slabel-line"></div><span class="slabel-text">Pilot Explorer</span><span class="slabel-num">Step by step</span></div>
+  <h2 class="sec-h" style="margin-bottom:32px">The <span class="dim">Pilot</span> Unpacked</h2>
+
+  <div class="p1-step-nav" id="p1nav">
+    <div class="p1-step-pill on" onclick="p1go(0)">The gap</div>
+    <div class="p1-step-pill" onclick="p1go(1)">The bridge</div>
+    <div class="p1-step-pill" onclick="p1go(2)">Pilot scope</div>
+    <div class="p1-step-pill" onclick="p1go(3)">Budget</div>
+    <div class="p1-step-pill" onclick="p1go(4)">Timeline</div>
+    <div class="p1-step-pill" onclick="p1go(5)">Scale path</div>
+  </div>
+
+  <!-- PANEL 0: GAP -->
+  <div class="p1panel on" id="pp0">
+    <svg width="100%" viewBox="0 0 680 230" role="img">
+      <title>Police P25 and fire TETRA radios cannot communicate — broken connection</title>
+      <desc>Police node on the left using P25 protocol and fire service on the right using TETRA protocol with an animated broken red connection and X symbol between them.</desc>
+      <defs><marker id="b0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+      <circle cx="165" cy="108" r="56" fill="rgba(238,237,254,.08)" stroke="#534AB7" stroke-width="1"/>
+      <text x="165" y="101" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="18">🚔</text>
+      <text x="165" y="119" text-anchor="middle" font-family="'Syne',sans-serif" font-size="13" font-weight="600" fill="#9B8FF5">Police</text>
+      <rect x="112" y="172" width="106" height="20" rx="10" fill="rgba(238,237,254,.12)" stroke="#534AB7" stroke-width=".5"/>
+      <text x="165" y="184" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="10" fill="#9B8FF5">Protocol: P25</text>
+      <circle cx="515" cy="108" r="56" fill="rgba(250,238,218,.08)" stroke="#EF9F27" stroke-width="1"/>
+      <text x="515" y="101" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="18">🚒</text>
+      <text x="515" y="119" text-anchor="middle" font-family="'Syne',sans-serif" font-size="13" font-weight="600" fill="#EF9F27">Fire service</text>
+      <rect x="462" y="172" width="106" height="20" rx="10" fill="rgba(250,238,218,.12)" stroke="#EF9F27" stroke-width=".5"/>
+      <text x="515" y="184" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="10" fill="#EF9F27">Protocol: TETRA</text>
+      <line x1="225" y1="108" x2="310" y2="108" class="afail" stroke="#E0304A" stroke-width="1.5" fill="none"/>
+      <line x1="372" y1="108" x2="457" y2="108" class="afail" stroke="#E0304A" stroke-width="1.5" fill="none" style="animation-delay:.4s"/>
+      <circle cx="340" cy="108" r="28" fill="rgba(224,48,74,.12)" stroke="#E0304A" stroke-width="1"/>
+      <line x1="327" y1="95" x2="353" y2="121" stroke="#E0304A" stroke-width="2" stroke-linecap="round"/>
+      <line x1="353" y1="95" x2="327" y2="121" stroke="#E0304A" stroke-width="2" stroke-linecap="round"/>
+      <rect x="230" y="148" width="220" height="20" rx="6" fill="rgba(224,48,74,.1)" stroke="rgba(224,48,74,.3)" stroke-width=".5"/>
+      <text x="340" y="160" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="11" fill="#E0304A">Incompatible — no direct link</text>
+      <text x="340" y="210" text-anchor="middle" font-family="'Syne',sans-serif" font-size="13" fill="rgba(244,246,252,.45)">Real scenario: joint incident. Two agencies. Zero communication.</text>
+    </svg>
+    <div class="dg2">
+      <div class="dc"><div class="dl">The core problem</div><div class="ds">Police, fire, and EMS in most European cities operate on completely separate radio networks — P25, TETRA, DMR — that cannot interoperate. During a joint incident, officers relay by phone. Both options fail under pressure.</div></div>
+      <div class="dc"><div class="dl">Why this is the entry point</div><div class="ds">Public safety agencies have 6–18 month procurement cycles, smaller decision units, and documented pain. Prove it here, and defense buyers take notice. The public safety case study is the door-opener to every military conversation.</div></div>
+    </div>
+  </div>
+
+  <!-- PANEL 1: BRIDGE -->
+  <div class="p1panel" id="pp1">
+    <svg width="100%" viewBox="0 0 680 230" role="img">
+      <title>BridgeNet software hub translates between police P25 and fire TETRA in real time</title>
+      <desc>Police P25 on the left and fire TETRA on the right with animated data packets flowing through a central BridgeNet hub that translates between the two protocols.</desc>
+      <circle cx="340" cy="108" r="22" class="aring" stroke="#1B6BF5" stroke-width=".8"/>
+      <circle cx="340" cy="108" r="22" class="aring2" stroke="#1B6BF5" stroke-width=".5"/>
+      <line x1="225" y1="108" x2="293" y2="108" class="aflow" stroke="#534AB7" stroke-width="1.5" fill="none"/>
+      <line x1="387" y1="108" x2="457" y2="108" class="aflow" stroke="#EF9F27" stroke-width="1.5" fill="none" style="animation-delay:.6s"/>
+      <circle r="5" fill="#534AB7"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#bp1"/></animateMotion></circle><path id="bp1" d="M225,108 L293,108" fill="none" stroke="none"/>
+      <circle r="5" fill="#EF9F27"><animateMotion dur="1.6s" repeatCount="indefinite" begin=".8s"><mpath href="#bp2"/></animateMotion></circle><path id="bp2" d="M387,108 L457,108" fill="none" stroke="none"/>
+      <circle cx="165" cy="108" r="56" fill="rgba(238,237,254,.08)" stroke="#534AB7" stroke-width="1"/>
+      <text x="165" y="101" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="18">🚔</text>
+      <text x="165" y="119" text-anchor="middle" font-family="'Syne',sans-serif" font-size="13" font-weight="600" fill="#9B8FF5">Police</text>
+      <circle cx="515" cy="108" r="56" fill="rgba(250,238,218,.08)" stroke="#EF9F27" stroke-width="1"/>
+      <text x="515" y="101" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="18">🚒</text>
+      <text x="515" y="119" text-anchor="middle" font-family="'Syne',sans-serif" font-size="13" font-weight="600" fill="#EF9F27">Fire service</text>
+      <g class="abhub"><circle cx="340" cy="108" r="46" fill="#050B1A" stroke="#1B6BF5" stroke-width="1.5"/><circle cx="340" cy="108" r="37" fill="#0A1428" stroke="#1B6BF5" stroke-width=".8"/>
+      <text x="340" y="102" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14" font-weight="700" fill="#3D85FF">Bridge</text>
+      <text x="340" y="116" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14" font-weight="700" fill="#3D85FF">Net</text></g>
+      <text x="165" y="178" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#534AB7">Sends P25 frames</text>
+      <text x="340" y="178" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#1B6BF5">Translates in real time</text>
+      <text x="515" y="178" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#EF9F27">Receives as TETRA</text>
+      <rect x="190" y="200" width="300" height="22" rx="6" fill="rgba(27,107,245,.1)" stroke="rgba(27,107,245,.25)" stroke-width=".5"/>
+      <text x="340" y="213" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="11" fill="#3D85FF">Runs on a €350 mini-PC — no radio hardware replaced</text>
+    </svg>
+    <div class="dg2">
+      <div class="dc"><div class="dl">What BridgeNet does in the pilot</div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>Receives P25 voice frames from police radio gateway</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>Decodes, re-encodes, forwards as TETRA SIP/RTP stream</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>Fully bidirectional — fire speaks back to police</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>Sub-200ms latency — imperceptible in conversation</span></div>
+      </div>
+      <div class="dc"><div class="dl">Hardware footprint</div>
+        <div class="ci"><em class="ck2 cb">i</em><span>Software-only on existing network hardware, or</span></div>
+        <div class="ci"><em class="ck2 cb">i</em><span>Dedicated BridgeNode mini-PC (~€350) per site</span></div>
+        <div class="ci"><em class="ck2 cb">i</em><span>End-to-end encrypted — no voice leaves LAN unencrypted</span></div>
+        <div class="ci"><em class="ck2 cb">i</em><span>Failsafe fallback to direct radio if bridge goes offline</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: SCOPE -->
+  <div class="p1panel" id="pp2">
+    <svg width="100%" viewBox="0 0 680 200" role="img">
+      <title>Minimal pilot setup: one city with police and fire control rooms connected by BridgeNode devices</title>
+      <desc>A dashed city boundary containing a police control room on the left and fire control room on the right, each with a BridgeNode device, connected through a BridgeNet software bridge.</desc>
+      <rect x="30" y="18" width="620" height="156" rx="12" fill="rgba(244,246,252,.03)" stroke="rgba(244,246,252,.12)" stroke-width=".5" stroke-dasharray="6 4"/>
+      <text x="340" y="36" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="11" fill="rgba(244,246,252,.3)">One city — existing IP network backbone</text>
+      <rect x="56" y="56" width="200" height="100" rx="10" fill="rgba(83,74,183,.12)" stroke="#534AB7" stroke-width="1"/>
+      <text x="156" y="80" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14" font-weight="600" fill="#9B8FF5">Police control room</text>
+      <rect x="76" y="98" width="160" height="28" rx="6" fill="rgba(83,74,183,.25)" stroke="#534AB7" stroke-width=".5"/>
+      <text x="156" y="114" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="11" fill="#9B8FF5">BridgeNode device</text>
+      <text x="156" y="145" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#534AB7">Existing P25 network</text>
+      <rect x="424" y="56" width="200" height="100" rx="10" fill="rgba(239,159,39,.1)" stroke="#EF9F27" stroke-width="1"/>
+      <text x="524" y="80" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="14" font-weight="600" fill="#EF9F27">Fire control room</text>
+      <rect x="444" y="98" width="160" height="28" rx="6" fill="rgba(239,159,39,.2)" stroke="#EF9F27" stroke-width=".5"/>
+      <text x="524" y="114" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="11" fill="#EF9F27">BridgeNode device</text>
+      <text x="524" y="145" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#EF9F27">Existing TETRA network</text>
+      <line x1="256" y1="112" x2="322" y2="112" class="aflow" stroke="#1B6BF5" stroke-width="1.5" fill="none"/>
+      <line x1="358" y1="112" x2="422" y2="112" class="aflow" stroke="#1B6BF5" stroke-width="1.5" fill="none" style="animation-delay:.5s"/>
+      <circle cx="340" cy="112" r="16" fill="#050B1A" stroke="#1B6BF5" stroke-width="1"/>
+      <text x="340" y="112" text-anchor="middle" dominant-baseline="central" font-family="'DM Mono',monospace" font-size="9" fill="#3D85FF">SW</text>
+      <text x="340" y="182" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#1B6BF5">BridgeNet software bridge</text>
+    </svg>
+    <div class="dg2">
+      <div class="dc"><div class="dl">In scope for phase 1</div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>One city. One police agency + one fire brigade. Nothing more.</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>Voice bridge only — P25 ↔ TETRA, single joint incident channel</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>Two BridgeNode devices (~€350 each) at each control room</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>90-day free pilot → convert to paid annual contract</span></div>
+      </div>
+      <div class="dc"><div class="dl">Explicitly out of scope</div>
+        <div class="ci"><em class="ck2 ca">–</em><span>Data / location sharing (phase 2)</span></div>
+        <div class="ci"><em class="ck2 ca">–</em><span>Commander dashboard UI (phase 2)</span></div>
+        <div class="ci"><em class="ck2 ca">–</em><span>EMS or additional agencies (phase 2)</span></div>
+        <div class="ci"><em class="ck2 ca">–</em><span>Military / defense customers (phase 3+)</span></div>
+      </div>
+      <div class="dc dfull"><div class="hbx" style="margin:0">Target cities: Stockholm (home market), Amsterdam, or Copenhagen — each has documented multi-agency radio incompatibility and progressive public safety procurement culture. Goal: not the perfect pilot. The first signed contract that proves the concept to the next buyer.</div></div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: BUDGET -->
+  <div class="p1panel" id="pp3">
+    <div class="dg2">
+      <div class="dc"><div class="dl">Total per-pilot cost</div><div class="dv" style="color:var(--sage)">~€18,100</div><div class="ds">One complete police + fire deployment. All hardware, setup, 90-day support, and travel. Fundable before EWOR capital arrives.</div></div>
+      <div class="dc"><div class="dl">Target annual contract value</div><div class="dv" style="color:var(--sage)">€80–120k</div><div class="ds">ACV once the pilot converts. Three signed agencies by month 12 = €240–360k ARR — enough to sustain the team through Series A prep.</div></div>
+      <div class="dc dfull">
+        <div class="dl" style="margin-bottom:14px">Per-pilot cost breakdown</div>
+        <div class="bbr"><div class="bbl">2× BridgeNodes</div><div class="bbt"><div class="bbf" style="width:4%;background:var(--sky)"></div></div><div class="bbv">€700</div></div>
+        <div class="bbr"><div class="bbl">Test radios</div><div class="bbt"><div class="bbf" style="width:8%;background:var(--sky)"></div></div><div class="bbv">€1,400</div></div>
+        <div class="bbr"><div class="bbl">Install + setup</div><div class="bbt"><div class="bbf" style="width:11%;background:var(--gold)"></div></div><div class="bbv">€2,000</div></div>
+        <div class="bbr"><div class="bbl">90-day eng. support</div><div class="bbt"><div class="bbf" style="width:50%;background:var(--gold)"></div></div><div class="bbv">€9,000</div></div>
+        <div class="bbr"><div class="bbl">Travel + meetings</div><div class="bbt"><div class="bbf" style="width:17%;background:var(--sage)"></div></div><div class="bbv">€3,000</div></div>
+        <div class="bbr"><div class="bbl">Legal / contracts</div><div class="bbt"><div class="bbf" style="width:11%;background:var(--sage)"></div></div><div class="bbv">€2,000</div></div>
+        <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;display:flex;justify-content:space-between">
+          <span style="font-size:13px;font-weight:600">Total per pilot</span>
+          <span style="font-family:var(--mono);font-size:14px;font-weight:600;color:var(--sage)">€18,100</span>
+        </div>
+      </div>
+      <div class="dc dfull"><div class="dl">3-pilot scenario (month 12 target)</div><div class="ds">3 pilots × €18k cost = €54k outlay. 3 conversions × €100k ACV = €300k ARR. At a conservative 5× ARR multiple — standard for B2G SaaS — that is a €1.5M revenue valuation. Enough evidence to open the Series A conversation.</div></div>
+    </div>
+  </div>
+
+  <!-- PANEL 4: TIMELINE -->
+  <div class="p1panel" id="pp4">
+    <div class="dc">
+      <div class="dl" style="margin-bottom:12px">Phase 1 month-by-month</div>
+      <div class="trow2"><div class="tm2">Month 1</div><div class="tb2"><strong>Team + hardware.</strong> Protocol engineer hired. Dev environment. First customer discovery calls. Radio hardware purchased (USRP SDR + P25 test units).</div></div>
+      <div class="trow2"><div class="tm2">Month 2</div><div class="tb2"><strong>P25 gateway built.</strong> Receive a P25 voice frame, output as SIP/RTP stream. Internally validated. Full-stack engineer joins.</div></div>
+      <div class="trow2"><div class="tm2">Month 3</div><div class="tb2"><strong>First demo.</strong> P25 handset → BridgeNet → SIP softphone bridged live. Recorded video demo. First agency demo meeting booked.</div></div>
+      <div class="trow2"><div class="tm2">Month 4–5</div><div class="tb2"><strong>TETRA bridge added.</strong> Bidirectional P25 ↔ TETRA in lab. BridgeNode mini-PC packaged (~€350). Install documentation written.</div></div>
+      <div class="trow2"><div class="tm2">Month 6</div><div class="tb2"><strong>Pilot agency signed.</strong> 90-day free pilot agreement. BridgeNodes installed. Live joint incident channel bridged in a real control room for the first time.</div></div>
+      <div class="trow2"><div class="tm2">Month 7–9</div><div class="tb2"><strong>Pilot running.</strong> Weekly check-ins. Second agency pilot initiated. TETRA/P25 cert application submitted. DIANA programme applied to.</div></div>
+      <div class="trow2"><div class="tm2">Month 10–12</div><div class="tb2"><strong>Convert to paid.</strong> First pilot → €80–120k annual contract. Second pilot in flight. Third pilot negotiations. Series A deck complete.</div></div>
+    </div>
+  </div>
+
+  <!-- PANEL 5: SCALE -->
+  <div class="p1panel" id="pp5">
+    <svg width="100%" viewBox="0 0 680 196" role="img">
+      <title>Scale path from one city pilot through multiple cities to NATO military entry</title>
+      <desc>Four progressively larger connected boxes: Phase 1 single city pilot, Phase 1b three to five cities with EMS, Phase 2 Sweden FMV and NATO entry, Phase 3 full NATO platform at three billion euro target.</desc>
+      <defs><marker id="b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+      <rect x="10" y="50" width="138" height="108" rx="10" fill="rgba(83,74,183,.1)" stroke="#534AB7" stroke-width="1"/>
+      <text x="79" y="74" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="13" font-weight="700" fill="#9B8FF5">Phase 1</text>
+      <text x="79" y="92" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#534AB7">1 city pilot</text>
+      <text x="79" y="108" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#534AB7">Police + fire</text>
+      <text x="79" y="124" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#534AB7">P25 ↔ TETRA</text>
+      <text x="79" y="140" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#534AB7">Voice only</text>
+      <line x1="148" y1="104" x2="175" y2="104" stroke="rgba(244,246,252,.2)" stroke-width="1" fill="none" marker-end="url(#b5)"/>
+      <text x="161" y="96" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="rgba(244,246,252,.3)">proof</text>
+      <rect x="178" y="38" width="138" height="130" rx="10" fill="rgba(26,155,108,.1)" stroke="#1A9B6C" stroke-width="1"/>
+      <text x="247" y="62" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="13" font-weight="700" fill="#1A9B6C">Phase 1b</text>
+      <text x="247" y="80" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#0F6E56">3–5 cities</text>
+      <text x="247" y="96" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#0F6E56">+ EMS added</text>
+      <text x="247" y="112" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#0F6E56">€240–360k ARR</text>
+      <text x="247" y="128" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#0F6E56">Series A ready</text>
+      <text x="247" y="144" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#0F6E56">~18 months</text>
+      <line x1="316" y1="104" x2="343" y2="104" stroke="rgba(244,246,252,.2)" stroke-width="1" fill="none" marker-end="url(#b5)"/>
+      <text x="329" y="96" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="rgba(244,246,252,.3)">fund</text>
+      <rect x="346" y="26" width="138" height="154" rx="10" fill="rgba(27,107,245,.1)" stroke="#1B6BF5" stroke-width="1"/>
+      <text x="415" y="50" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="13" font-weight="700" fill="#3D85FF">Phase 2</text>
+      <text x="415" y="68" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#1B6BF5">Sweden FMV</text>
+      <text x="415" y="84" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#1B6BF5">NATO entry</text>
+      <text x="415" y="100" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#1B6BF5">Add MANET</text>
+      <text x="415" y="116" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#1B6BF5">+ SATCOM</text>
+      <text x="415" y="132" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#1B6BF5">€1–5M ACV</text>
+      <text x="415" y="148" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#1B6BF5">~36 months</text>
+      <line x1="484" y1="104" x2="511" y2="104" stroke="rgba(244,246,252,.2)" stroke-width="1" fill="none" marker-end="url(#b5)"/>
+      <text x="497" y="96" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="rgba(244,246,252,.3)">scale</text>
+      <rect x="514" y="12" width="152" height="180" rx="10" fill="rgba(232,160,32,.1)" stroke="#E8A020" stroke-width="1.5"/>
+      <text x="590" y="36" text-anchor="middle" dominant-baseline="central" font-family="'Syne',sans-serif" font-size="13" font-weight="700" fill="#E8A020">Phase 3+</text>
+      <text x="590" y="56" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#BA7517">Full NATO</text>
+      <text x="590" y="72" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#BA7517">32 militaries</text>
+      <text x="590" y="88" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#BA7517">SDK platform</text>
+      <text x="590" y="104" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#BA7517">€300M+ ARR</text>
+      <text x="590" y="120" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#BA7517">€3B+ valuation</text>
+      <text x="590" y="136" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#BA7517">48+ months</text>
+    </svg>
+    <div class="dg2">
+      <div class="dc"><div class="dl">What phase 1 proves to phase 2 buyers</div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>The bridge works reliably in a real operations environment</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>Agencies will pay — demonstrated willingness to buy</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>The team can install, support, and iterate on live deployments</span></div>
+        <div class="ci"><em class="ck2 cg">✓</em><span>Security and reliability hold under real-world conditions</span></div>
+      </div>
+      <div class="dc"><div class="dl">The single gate metric</div><div class="dv" style="font-size:18px;margin:5px 0 4px;color:var(--sage)">1 signed LOI by month 9</div><div class="ds">One signed letter of intent from one public safety agency. That is the only metric that matters for the EWOR Grand Pitch. Everything else is context for why this one contract is the beginning of something very large.</div></div>
+      <div class="dc dfull"><div class="hbx" style="margin:0">The grand vision — 32 NATO militaries, a €3B platform — is real. But it is earned, not announced. Every phase funds the next: the public safety pilot pays for the second city, the second city pays for the military pilot, the military pilot pays for the NATO framework. The EWOR pitch includes the full vision. The first 12 months prove a €18k investment returns a €100k annual contract. That ratio, repeated, is the company.</div></div>
+    </div>
+  </div>
+
+  <div class="p1-bnav">
+    <button class="p1-nb" id="p1prev" onclick="p1mv(-1)" disabled>← Previous</button>
+    <span class="p1-sc" id="p1sc">Step 1 of 6</span>
+    <button class="p1-nb" id="p1next" onclick="p1mv(1)">Next →</button>
+  </div>
+</div>
+</section>
+
+<div class="dbar"></div>
+
+<!-- PILOT CTA -->
+<section id="cta" style="background:var(--ink3)">
+  <div style="position:relative;z-index:1">
+    <p class="cta-tag" style="color:var(--sage)">Phase 1 — Start small</p>
+    <h2 class="cta-h">One city.<br>One bridge.<br><span style="color:var(--sage)">Everything.</span></h2>
+    <p class="cta-body">The pilot is not the product. The pilot is the proof. Prove it in Stockholm, then scale it across Europe, then across NATO. That is the plan.</p>
+    <div class="cta-ctas">
+      <a href="mailto:kaddukarl@gmail.com" class="btn-p" style="background:var(--sage)">Partner on the pilot →</a>
+      <button class="btn-g" onclick="switchTab('full')">← Full Strategic Vision</button>
+    </div>
+    <p class="cta-contact">Karl Kaddu &nbsp;·&nbsp; <a href="mailto:kaddukarl@gmail.com">kaddukarl@gmail.com</a> &nbsp;·&nbsp; +46 737 333 508</p>
+  </div>
+</section>
+
+</div><!-- /page-pilot -->
+
+<footer>
+  <span class="fl">BRIDGENET //</span>
+  <span class="fr">EWOR Fellowship Proposal · Karl Kaddu· May 2026 · Confidential</span>
+  <span class="fr">Gothenburg, Sweden</span>
+</footer>
+
+<script>
+function switchTab(tab){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.main-tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('page-'+tab).classList.add('on');
+  document.getElementById('tab-'+tab).classList.add('on');
+  document.getElementById('modeBtn').textContent=tab==='full'?'Full Proposal':'Phase 1 Pilot';
+  window.scrollTo({top:0,behavior:'smooth'});
+  var nl=document.getElementById('mainnav');
+  if(tab==='pilot'){nl.style.display='none'}else{nl.style.display='flex'}
+}
+function switchMode(){
+  var cur=document.querySelector('.main-tab.on').id;
+  switchTab(cur==='tab-full'?'pilot':'full');
+}
+
+var p1cur=0,p1tot=6;
+function p1go(n){
+  document.querySelector('.p1panel.on').classList.remove('on');
+  document.querySelectorAll('.p1-step-pill')[p1cur].classList.remove('on');
+  p1cur=n;
+  document.getElementById('pp'+p1cur).classList.add('on');
+  document.querySelectorAll('.p1-step-pill')[p1cur].classList.add('on');
+  document.getElementById('p1sc').textContent='Step '+(p1cur+1)+' of '+p1tot;
+  document.getElementById('p1prev').disabled=p1cur===0;
+  document.getElementById('p1next').disabled=p1cur===p1tot-1;
+}
+function p1mv(d){var n=p1cur+d;if(n>=0&&n<p1tot)p1go(n);}
+
+var io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+  });
+},{threshold:.1});
+document.querySelectorAll('.card,.cell,.moditem,.ewori,.cred,.mil,.tl-phase').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(18px)';
+  el.style.transition='opacity .5s ease,transform .5s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
